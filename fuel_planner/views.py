@@ -1,3 +1,4 @@
+import hashlib
 from requests import RequestException
 from rest_framework import status
 from rest_framework.response import Response
@@ -29,7 +30,8 @@ class RoutePlanView(APIView):
         start = serializer.validated_data["start"].strip()
         finish = serializer.validated_data["finish"].strip()
 
-        cache_key = f"route:{start.lower()}:{finish.lower()}"
+        raw_key = f"{start.lower()}:{finish.lower()}"
+        cache_key = f"route_{hashlib.md5(raw_key.encode('utf-8')).hexdigest()}"
         cached = cache.get(cache_key)
         if cached is not None:
             return Response(cached, status=status.HTTP_200_OK)
