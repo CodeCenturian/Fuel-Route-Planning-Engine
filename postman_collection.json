@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Fuel Route Planner API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Plan route (city names)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8000/api/route/", "host": ["localhost"], "port": "8000", "path": ["api", "route", ""]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Dallas, TX\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Plan route (lat,lon - skips geocoding)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8000/api/route/", "host": ["localhost"], "port": "8000", "path": ["api", "route", ""]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"41.8781,-87.6298\",\n  \"finish\": \"32.7767,-96.7970\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Infeasible route (error case)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8000/api/route/", "host": ["localhost"], "port": "8000", "path": ["api", "route", ""]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Anchorage, AK\",\n  \"finish\": \"Honolulu, HI\"\n}"
+        }
+      }
+    }
+  ]
+}
