@@ -1,6 +1,14 @@
 # Fuel Route Planner
 
-Video Dem0 -> https://www.loom.com/share/3055dd31969f4f60aa61219d657701f5
+<div>
+    <a href="https://www.loom.com/share/3055dd31969f4f60aa61219d657701f5">
+      <p>Fuel Optimization Routing With Limited API Calls - Watch Video</p>
+    </a>
+    <a href="https://www.loom.com/share/3055dd31969f4f60aa61219d657701f5">
+      <img style="max-width:300px;" src="https://cdn.loom.com/sessions/thumbnails/3055dd31969f4f60aa61219d657701f5-31a5dbe055548fc6-full-play.gif#t=0.1">
+    </a>
+  </div>
+
 
 Given a US start and finish location, returns the driving route, the
 cost-optimal set of fuel stops along it (vehicle range: 500 mi, 10 mpg),
